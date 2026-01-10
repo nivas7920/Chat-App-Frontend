@@ -9,6 +9,7 @@ import { PersistGate } from 'redux-persist/integration/react'
 import { persistStore } from 'redux-persist';
 
 let persistor = persistStore(store);
+import axios from "axios";
 
 // export const BASE_URL="http://localhost:8080"
 export const BASE_URL = "https://chat-app-backend-brown-delta.vercel.app"

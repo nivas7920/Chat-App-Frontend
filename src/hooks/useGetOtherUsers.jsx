@@ -1,29 +1,31 @@
-import React, { useEffect } from 'react';
+import { useEffect } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
-import { setOtherUsers } from '../redux/userSlice';
-import { BASE_URL } from '..';
+import { setOtherUsers } from "../redux/userSlice";
+import { BASE_URL } from "..";
 
 const useGetOtherUsers = () => {
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-    useEffect(() => {
-        const fetchOtherUsers = async () => {
-            try {
-                axios.defaults.withCredentials = true;
-                 const res = await axios.get(`${BASE_URL}/api/v1/user`);
-                // const res = await axios.get(`http://localhost:8080/api/v1/user/`);
-                
-                // store
-                console.log("other users -> ",res);
-                dispatch(setOtherUsers(res.data));
-            } catch (error) {
-                console.log(error);
-            }
-        }
-        fetchOtherUsers();
-    }, [])
+  useEffect(() => {
+    const fetchOtherUsers = async () => {
+      try {
+        const res = await axios.get(
+          `${BASE_URL}/api/v1/user/users`, // ✅ correct backend route
+          { withCredentials: true }        // ✅ send auth cookie
+        );
 
-}
+        dispatch(setOtherUsers(res.data));
+      } catch (error) {
+        console.error(
+          "Failed to fetch other users:",
+          error.response?.data || error.message
+        );
+      }
+    };
 
-export default useGetOtherUsers
+    fetchOtherUsers();
+  }, [dispatch]);
+};
+
+export default useGetOtherUsers;
